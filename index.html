@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Product Listing Generator — Shopify SEO Titles & Arabic Descriptions | Issam</title>
+<meta name="description" content="Interactive AI automation demo by Issam: generate Shopify SEO product titles, meta descriptions and Arabic product descriptions in seconds.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0a120f;color:#fff}
+.wrap{max-width:1000px;margin:auto;padding:28px 18px}
+h1{font-size:clamp(2rem,6vw,3.4rem);margin:.2em 0}.green{color:#00dc82}
+.card{background:#111a16;border:1px solid #234;border-radius:20px;padding:22px;margin:18px 0}
+label{display:block;margin:14px 0 6px;color:#bcd}input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #c9a227;background:#0e1512;color:#fff;font-size:1rem}
+button{background:#00c86e;color:#04150c;border:0;padding:16px 28px;border-radius:999px;font-weight:900;font-size:1rem;cursor:pointer;margin-top:18px}
+button:active{transform:scale(.98)}pre{white-space:pre-wrap;background:#0e1512;border:1px solid #234;border-radius:14px;padding:16px;line-height:1.6}
+a{color:#00dc82}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.row{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<p class="green"><b>AI AUTOMATION DEMO</b></p>
+<h1>AI Product Listing <span class="green">Generator</span></h1>
+<p>Built by <b>Issam</b> — Shopify, e-commerce & AI automation specialist. Generate an SEO title, meta description and Arabic product description in seconds.</p>
+<div class="card">
+<label>Product name</label><input id="name" value="Aurora Gold Ring">
+<div class="row"><div><label>Category</label><select id="cat"><option>Ring</option><option>Necklace</option><option>Bracelet</option><option>Earrings</option><option>Bangle</option><option>Set</option></select></div>
+<div><label>Karat / material</label><select id="k"><option>18K</option><option>21K</option><option>22K</option><option>24K</option></select></div></div>
+<div class="row"><div><label>Price (AED)</label><input id="price" type="number" value="499"></div>
+<div><label>City</label><input id="city" value="Dubai"></div></div>
+<label>Key benefit</label><input id="benefit" value="certified hallmarked gold with fast insured delivery">
+<button onclick="gen()">Generate listing ✨</button>
+</div>
+<div class="card"><h2>Result</h2><pre id="out">Click Generate…</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('out').textContent);this.textContent='Copied ✓'">Copy result</button></div>
+<p><a href="https://issamzedka.github.io/issam-services/">← Issam portfolio</a> · <a href="https://www.fiverr.com/issam_zedka">Work with me on Fiverr</a></p>
+</div><script>
+const AR={Ring:'خاتم',Necklace:'قلادة',Bracelet:'سوار',Earrings:'أقراط',Bangle:'غويشة',Set:'طقم'};
+function gen(){if(navigator.vibrate)navigator.vibrate(30);
+const n=nameEl(),c=document.getElementById('cat').value,k=document.getElementById('k').value,p=document.getElementById('price').value,city=document.getElementById('city').value,b=document.getElementById('benefit').value;
+document.getElementById('out').textContent=
+`SEO TITLE:\nBuy ${n} ${k} Gold ${c} in ${city}, UAE — Best Gold Price | Lumière\n\nMETA DESCRIPTION:\nShop ${n} online in ${city}. Certified ${k} hallmarked gold ${c.toLowerCase()}, ${b}. AED ${Number(p).toLocaleString()} with zero making charge offers and Tabby/Tamara installments.\n\nENGLISH DESCRIPTION:\nA ${k} gold ${c.toLowerCase()} with a unique hand-finished design and ${b}. Clear weight, VAT invoice and authenticity certificate included. Buy gold jewellery online in ${city} & UAE with Arabic and English support.\n\nARABIC DESCRIPTION:\n${AR[c]} ذهب عيار ${k.slice(0,2)} بتصميم فريد ونقاء معتمد ومختوم، مع فاتورة ضريبة القيمة المضافة وشهادة أصالة. شراء مجوهرات ذهب أونلاين في ${city==='Dubai'?'دبي':city} والإمارات بأفضل سعر ذهب وتوصيل سريع مؤمّن وعروض بدون مصنعية.\n\nKEYWORDS:\n${k} gold ${c.toLowerCase()} ${city}, buy gold online UAE, ${c.toLowerCase()} ذهب عيار ${k.slice(0,2)}, zero making charge, Tabby Tamara`;}
+function nameEl(){return document.getElementById('name').value||'Gold Product'}
+gen();
+</script></body></html>
