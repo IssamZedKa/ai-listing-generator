@@ -1,6 +1,66 @@
 # AI Product Listing Generator
 
-Interactive AI automation demo by Issam — generate Shopify SEO titles, meta descriptions and Arabic product descriptions in seconds.
+![Cover](cover.jpg)
 
-Live: https://issamzedka.github.io/ai-listing-generator/
-Portfolio: https://issamzedka.github.io/issam-services/
+**Live demo:** https://issamzedka.github.io/ai-listing-generator/
+**Portfolio:** https://issamzedka.github.io/issam-services/
+
+## Problem
+
+Shopify sellers spend hours writing SEO titles and descriptions, and Arabic listings are often skipped entirely.
+
+## Solution
+
+Generates ready-to-publish product listings — SEO title, description and tags in English and Arabic — from basic product details.
+
+## Features
+
+- SEO title + meta description generation
+- English and Arabic product descriptions
+- Keyword/tag suggestions for Shopify collections
+- Copy-ready output for bulk listing work
+
+## How it works
+
+1. Product details entered
+2. Listing generated (title, description, tags)
+3. Seller reviews and copies into Shopify
+
+## Tech stack
+
+HTML, CSS, JavaScript (static demo)
+
+## Repository structure
+
+```text
+.
+├── index.html          # Live demo (GitHub Pages entry point)
+├── docs/
+│   ├── architecture.md # System design and data flow
+│   └── setup.md        # Local run + production setup
+├── .gitignore
+└── README.md
+```
+
+## Running locally
+
+No build step. Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+## Production version
+
+This repository is the interactive demo. The production build connects the
+same flow to real systems (store platform, WhatsApp Business API, CRM/Sheets,
+n8n workflows) with the client's own credentials — see
+[docs/setup.md](docs/setup.md). No real customer data or credentials are
+stored in this repository.
+
+## Author
+
+**Issam ZedKa — ZedKa Automation**
+AI automation for e-commerce: WhatsApp orders, COD confirmation, automatic
+invoices and fast customer replies for Shopify and WordPress/WooCommerce.
